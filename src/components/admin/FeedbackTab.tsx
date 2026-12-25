@@ -249,7 +249,8 @@ export default function FeedbackTab({ feedbacks, password, onRefresh }: Props) {
                     <motion.p
                       key={isExpanded ? 'expanded' : 'collapsed'}
                       className="text-[#94a3b8] text-sm leading-relaxed"
-                      style={{ direction: 'auto', textAlign: 'start' }}
+                      dir="auto"
+                      style={{ textAlign: 'start' }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}

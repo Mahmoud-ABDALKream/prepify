@@ -29,7 +29,7 @@ interface SubjectAgg {
   gradeDistribution: { A: number; B: number; C: number; D: number; F: number }
 }
 
-interface SubjectAnalytics {
+export interface SubjectAnalytics {
   subjects: SubjectAgg[]
   rankings: {
     hardestSubject: SubjectAgg | null
