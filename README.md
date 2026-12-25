@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  Used by more than 1,000 students.
+</p>
+
+<p align="center">
   <a href="https://prepify-batu.vercel.app/"><strong>Live site: prepify-batu.vercel.app</strong></a>
 </p>
 
@@ -100,10 +104,11 @@ npx tsc --noEmit        # type check
 
 ## By the numbers
 
-Counted directly from the question files in `src/data` and from the repository.
+Content figures are counted directly from the question files in `src/data` and from the repository.
 
 | | |
 |---|---|
+| Students using Prepify | 1,000+ |
 | Subjects | 5 |
 | Sections | 37 |
 | Questions | **773** |
