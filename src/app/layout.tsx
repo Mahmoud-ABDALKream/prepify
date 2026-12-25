@@ -33,6 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning className="dark" style={{ backgroundColor: '#080c18' }}>
       <head>
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout applies to every page */}
         <link
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Cairo:wght@400;600;700;900&display=swap"
           rel="stylesheet"

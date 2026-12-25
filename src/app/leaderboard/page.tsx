@@ -27,35 +27,39 @@ export default function LeaderboardPage() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
-    fetchLeaderboard(activeTab)
-  }, [activeTab])
+    let cancelled = false
 
-  const fetchLeaderboard = async (tab: SubjectTab) => {
-    setLoading(true)
-    setError('')
-    try {
-      let url = '/api/leaderboard?'
-      if (tab === 'global') {
-        url += 'type=global&limit=50'
-      } else if (tab === 'cyber-security-2') {
-        url += 'type=subject&subject=cyber-security-2&limit=50'
-      } else {
-        url += 'type=subject&subject=c-programming&limit=50'
+    const fetchLeaderboard = async (tab: SubjectTab) => {
+      setLoading(true)
+      setError('')
+      try {
+        let url = '/api/leaderboard?'
+        if (tab === 'global') {
+          url += 'type=global&limit=50'
+        } else if (tab === 'cyber-security-2') {
+          url += 'type=subject&subject=cyber-security-2&limit=50'
+        } else {
+          url += 'type=subject&subject=c-programming&limit=50'
+        }
+
+        const res = await fetch(url)
+        if (!res.ok) throw new Error('Failed to load leaderboard')
+        const data = await res.json()
+        if (!cancelled) setLeaderboard(data.leaderboard || [])
+      } catch (err) {
+        if (!cancelled) setError('Could not load leaderboard. Please try again later.')
+        console.error(err)
+      } finally {
+        if (!cancelled) setLoading(false)
       }
-
-      const res = await fetch(url)
-      if (!res.ok) throw new Error('Failed to load leaderboard')
-      const data = await res.json()
-      setLeaderboard(data.leaderboard || [])
-    } catch (err) {
-      setError('Could not load leaderboard. Please try again later.')
-      console.error(err)
-    } finally {
-      setLoading(false)
     }
-  }
+
+    fetchLeaderboard(activeTab)
+    return () => { cancelled = true }
+  }, [activeTab, reloadKey])
 
   const getReadinessColor = (score: number) => {
     if (score >= 85) return { main: '#10b981', bg: 'rgba(16,185,129,0.1)', border: 'rgba(16,185,129,0.3)' }
@@ -175,7 +179,7 @@ export default function LeaderboardPage() {
               <div className="text-center py-20">
                 <p className="text-[#ef4444] text-sm">{error}</p>
                 <button
-                  onClick={() => fetchLeaderboard(activeTab)}
+                  onClick={() => setReloadKey(k => k + 1)}
                   className="mt-3 bg-gradient-to-r from-[#8b5cf6] to-[#6366f1] text-white rounded-xl px-5 py-2 text-sm font-bold"
                 >
                   Retry

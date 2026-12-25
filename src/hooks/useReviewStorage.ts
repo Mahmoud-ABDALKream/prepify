@@ -23,13 +23,15 @@ export function useReviewStorage(subjectKey: string, validQuestionIds?: Set<numb
 
   // Keep a STABLE reference to validQuestionIds so the load effect doesn't re-run
   const validIdsRef = useRef(validQuestionIds)
-  // Only update the ref if the actual CONTENT of the set changes
-  if (validQuestionIds) {
+  // Only update the ref if the actual CONTENT of the set changes.
+  // Declared before the load effect so the ref is current when it runs on mount.
+  useEffect(() => {
+    if (!validQuestionIds) return
     const prev = validIdsRef.current
     if (!prev || prev.size !== validQuestionIds.size) {
       validIdsRef.current = validQuestionIds
     }
-  }
+  }, [validQuestionIds])
 
   // ─── Load from localStorage on mount ───
   useEffect(() => {
@@ -56,7 +58,6 @@ export function useReviewStorage(subjectKey: string, validQuestionIds?: Set<numb
     } catch { /* ignore */ }
     setHydrated(true)
   // Only run on mount — subjectKey is constant per page, validIds is via ref
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [REVIEW_KEY])
 
   // ─── Save to localStorage on state change ───
